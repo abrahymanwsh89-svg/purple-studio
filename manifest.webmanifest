@@ -1,0 +1,59 @@
+{
+  "name": "PURPLE STUDIO AUTO",
+  "short_name": "Purple Studio",
+  "description": "مونتاج فيديو داخل المتصفح: كابشن عربي، مؤثرات، تصدير 1080x1920 — بدون سيرفر.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false,
+  "categories": [
+    "video",
+    "productivity"
+  ],
+  "orientation": "portrait",
+  "background_color": "#07050c",
+  "theme_color": "#7c3aed",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "shots/app-narrow.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "محرر الفيديو على الموبايل — كابشن عربي على المعاينة"
+    },
+    {
+      "src": "shots/app-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "PURPLE STUDIO AUTO على الكمبيوتر"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07050c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="application-name" content="PURPLE STUDIO AUTO" />
+<meta name="description" content="مونتاج فيديو داخل المتصفح: كابشن عربي، مؤثرات، تصدير MP4 — بدون سيرفر." />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Purple Studio" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>PURPLE STUDIO AUTO</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">PS</div>
+      <div class="brand-text"><strong>PURPLE STUDIO</strong><span>AUTO</span></div>
+    </div>
+    <button class="btn btn-primary btn-block" id="new-project">+ مشروع جديد</button>
+    <div class="side-label">المشاريع</div>
+    <div class="project-list" id="project-list"></div>
+    <div class="side-foot">
+      <div class="engine-card" id="engine-card">
+        <div class="engine-row"><span class="dot dot-ok"></span><span>يعمل داخل المتصفح — بدون سيرفر</span></div>
+        <div class="engine-row" id="capability-row"><span class="dot dot-warn"></span><span>جارٍ فحص إمكانيات الجهاز…</span></div>
+        <div class="engine-row" id="sw-row"><span class="dot dot-warn"></span><span>جارٍ تجهيز العمل بدون نت…</span></div>
+      </div>
+      <div class="tagline">تصدير حقيقي <span id="frame-tag" dir="ltr">1080×1920</span> · 30 إطار</div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="hamburger" id="menu-btn" aria-label="القائمة">☰</button>
+      <div class="topbar-left">
+        <h1 id="project-title">لا يوجد مشروع</h1>
+        <div class="chips">
+          <span class="chip" id="chip-frame" dir="ltr">1080 × 1920</span><span class="chip" dir="ltr">30 fps</span><span class="chip" dir="ltr">H.264 + AAC</span>
+          <span class="chip" id="chip-clips" dir="rtl">0 مقاطع</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost" id="save-btn" disabled>حفظ</button>
+        <button class="btn btn-ghost" id="preview-btn" disabled>معاينة</button>
+        <button class="btn btn-primary" id="export-btn" disabled>تصدير <span dir="ltr">1080×1920</span></button>
+        <button class="btn btn-ghost hidden" id="cancel-btn">إلغاء التصدير</button>
+        <a class="btn btn-download hidden" id="download-btn" download>⤓ تنزيل</a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel stage">
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="media">الوسائط</button>
+          <button class="tab" data-tab="scenes">المشاهد</button>
+          <button class="tab" data-tab="captions">الكابشن</button>
+          <button class="tab" data-tab="timeline">التايملاين</button>
+          <button class="tab" data-tab="audio">الصوت</button>
+          <button class="tab" data-tab="overlays">طبقات</button>
+          <button class="tab" data-tab="templates">قوالب</button>
+        </nav>
+
+        <div class="tab-body" id="tab-media">
+          <div class="dropzone" id="dropzone">
+            <div class="dz-icon">↑</div>
+            <div class="dz-title">ارفع فيديو أو صورة</div>
+            <div class="dz-sub">MP4 · MOV · WebM · JPG · PNG — تتم المعالجة على تليفونك، لا يُرفع شيء</div>
+            <input type="file" id="file-input" multiple accept="video/*,image/*,audio/*" hidden />
+            <button class="btn btn-ghost" id="browse-btn">اختار ملف</button>
+          </div>
+          <div class="oneclick-card" id="oneclick-card">
+            <button class="btn btn-primary btn-block btn-lg" id="oneclick-btn" disabled>اعمل الفيديو</button>
+            <div class="hint" id="oneclick-note">ارفع فيديو الأول، وبعدها الزرار ده يعمل الفيديو كامل لوحده.</div>
+            <div class="hint oneclick-warn">الكابشن التلقائي على العربي العامي غلط في حوالي نص الكلام — النسخة دي مسودة، وبتتعدل من تاب الكابشن. المدة الأصلية بتتحفظ زي ما هي.</div>
+            <button class="btn btn-ghost btn-sm" id="oneclick-advanced">عايز تتحكم في كل حاجة؟ الإعدادات المتقدمة</button>
+          </div>
+          <div class="section-head">
+            <h2>مكتبة الوسائط</h2>
+            <div class="row-actions">
+              <button class="btn btn-ghost btn-sm" id="demo-btn">ملف تجربة</button>
+            </div>
+          </div>
+          <div class="asset-grid" id="asset-grid"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tab-scenes">
+          <div class="section-head">
+            <h2>تحليل الفيديو واكتشاف المشاهد</h2>
+            <div class="row-actions">
+              <select id="scene-source" class="input input-sm"></select>
+              <button class="btn btn-ghost btn-sm" id="detect-btn">اكتشاف المشاهد</button>
+              <label class="hint" style="display:flex;align-items:center;gap:4px">وضع المونتاج
+                <select id="montage-mode" class="input input-sm">
+                  <option value="full" selected>الفيديو كامل</option>
+                  <option value="short">مونتاج تلقائي لمقاطع قصيرة</option>
+                  <option value="custom">مدة مخصصة</option>
+                </select>
+              </label>
+              <label class="hint" id="custom-len-wrap" hidden>المدة (ثانية)
+                <input class="input input-sm" type="number" id="montage-custom" min="3" max="600" step="1" value="30" />
+              </label>
+              <button class="btn btn-ghost btn-sm" id="autoedit-btn">مونتاج تلقائي</button>
+              <button class="btn btn-ghost btn-sm" id="shorts-btn">تقسيم لشورتس</button>
+              <button class="btn btn-ghost btn-sm" id="transcribe-btn">نسخ تلقائي (تجريبي)</button>
+            </div>
+          </div>
+          <div class="notice hidden" id="asr-panel">
+            <div><b>نسخ تلقائي (تجريبي)</b> — هينزّل موديل Whisper صغير <span dir="ltr">77 MB</span> مرة واحدة على جهازك، وبعد كده بيشتغل من الكاش بدون نت.</div>
+            <div style="margin-top:6px">الدقة على العربي العامي ضعيفة: في اختبارنا على تسجيل حقيقي طلع حوالي ٤ كلمات صح من كل ١٠. التوقيت لكل كلمة تقريبي لأن الموديل بيرجّع توقيت المقاطع بس. النتيجة مسودة لازم تراجعها قبل التصدير.</div>
+            <div style="margin-top:6px">الفيديو والصوت بيتحللوا على جهازك — مش بيترفعوا لأي سيرفر.</div>
+            <div class="row-actions" style="margin-top:10px">
+              <button class="btn btn-primary btn-sm" id="asr-go">تنزيل وابدأ</button>
+              <button class="btn btn-ghost btn-sm" id="asr-close">إلغاء</button>
+            </div>
+          </div>
+          <div class="hint" id="montage-mode-note">وضع المونتاج: الفيديو كامل — مفيش قص ولا تقصير</div>
+          <div class="analysis-block" id="scene-summary"></div>
+          <div class="clip-list" id="shot-list"></div>
+          <h3 class="subhead">مقاطع قصيرة مقترحة (15–30 ثانية)</h3>
+          <div class="clip-list" id="short-proposals"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tab-captions">
+          <div class="section-head">
+            <h2>كابشن عربي</h2>
+            <div class="row-actions">
+              <button class="btn btn-ghost btn-sm" id="dictate-btn">إملاء صوتي</button>
+              <button class="btn btn-ghost btn-sm" id="add-line-btn">+ سطر</button>
+              <button class="btn btn-ghost btn-sm" id="split-words-btn">توزيع الكلمات</button>
+            </div>
+          </div>
+          <div class="caption-controls">
+            <label>الخط <select id="cap-font" class="input input-sm">
+              <option value="kufi">Noto Kufi Arabic</option>
+              <option value="naskh">Noto Naskh Arabic</option>
+            </select></label>
+            <label>التأثير <select id="cap-anim" class="input input-sm">
+              <option value="pop">Pop</option>
+              <option value="bounce">Bounce</option>
+              <option value="glow">Glow</option>
+              <option value="fade">Fade</option>
+              <option value="none">بدون</option>
+            </select></label>
+            <label>المكان <select id="cap-pos" class="input input-sm">
+              <option value="bottom">أسفل</option>
+              <option value="center">وسط</option>
+              <option value="top">أعلى</option>
+            </select></label>
+            <label>الحجم <input type="range" id="cap-size" min="0.6" max="1.6" step="0.05" value="1" /><output id="cap-size-out">100%</output></label>
+            <label>وضع الكلمات <select id="cap-mode" class="input input-sm">
+              <option value="word">كلمة كلمة</option>
+              <option value="line">السطر كامل</option>
+            </select></label>
+            <label>الخط <select id="cap-font2" class="input input-sm" hidden>
+              <option value="kufi">Kufi</option>
+              <option value="naskh">Naskh</option>
+            </select></label>
+          </div>
+          <div class="caption-controls">
+            <label>حدود <input type="range" id="cap-outline" min="0" max="24" step="1" value="10" /><output id="cap-outline-out">10</output></label>
+            <label>ظل <input type="range" id="cap-shadow" min="0" max="30" step="1" value="12" /><output id="cap-shadow-out">12</output></label>
+            <label>سرعة الظهور <input type="range" id="cap-speed" min="40" max="600" step="20" value="160" /><output id="cap-speed-out">160ms</output></label>
+            <label>مكان مخصص <input type="range" id="cap-y" min="0.08" max="0.92" step="0.01" value="0.5" /><output id="cap-y-out">تلقائي</output></label>
+            <label>شريط خلف الكابشن <input type="checkbox" id="cap-band" /></label>
+            <span class="hint" id="cap-hint">الكلمات المهمة والأرقام تتلوّن تلقائيًا</span>
+          </div>
+          <div class="caption-table" id="caption-table"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tab-timeline">
+          <div class="section-head">
+            <h2>التايملاين</h2>
+            <div class="row-actions">
+              <span class="hint" id="timeline-total">0.0s</span>
+              <button class="btn btn-ghost btn-sm" id="clear-timeline">تفريغ</button>
+            </div>
+          </div>
+          <div class="cut-markers" id="cut-markers"></div>
+          <div class="clip-list" id="clip-list"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tab-audio">
+          <div class="section-head">
+            <h2>الموسيقى وصوت الفيديو</h2>
+            <div class="row-actions">
+              <input type="file" id="music-input" accept="audio/*" hidden />
+              <button class="btn btn-ghost btn-sm" id="music-btn">إضافة موسيقى</button>
+            </div>
+          </div>
+          <div class="clip-list">
+            <div class="clip-row">
+              <div class="clip-fields">
+                <label>الملف <input class="input input-sm" id="music-name" readonly value="لا يوجد" dir="ltr" /></label>
+                <label class="wide">مستوى الموسيقى <input class="input input-sm" type="range" id="music-level" min="0" max="1" step="0.01" value="0.25" /><span class="hint" id="music-level-out">25%</span></label>
+                <label class="wide">تلاشي أول الموسيقى <input class="input input-sm" type="range" id="music-fadein" min="0" max="5" step="0.1" value="0.4" /><span class="hint" id="music-fadein-out">0.4s</span></label>
+                <label class="wide">تلاشي آخر الموسيقى <input class="input input-sm" type="range" id="music-fadeout" min="0" max="5" step="0.1" value="0.4" /><span class="hint" id="music-fadeout-out">0.4s</span></label>
+                <label>تكرار الموسيقى لتغطية المقطع <input type="checkbox" id="music-loop" checked /></label>
+                <label>خفض الموسيقى تحت الكلام <input type="checkbox" id="music-duck" checked /></label>
+                <label class="wide">مقدار الخفض <input class="input input-sm" type="range" id="music-duck-depth" min="0" max="0.9" step="0.05" value="0.55" /><span class="hint" id="music-duck-depth-out">55%</span></label>
+                <label class="wide">مستوى صوت الفيديو الأصلي <input class="input input-sm" type="range" id="src-level" min="0" max="1.5" step="0.01" value="1" /><span class="hint" id="src-level-out">100%</span></label>
+              </div>
+              <div class="clip-actions">
+                <button class="btn btn-ghost btn-sm btn-danger" id="music-clear" title="حذف الموسيقى">✕</button>
+              </div>
+            </div>
+          </div>
+          <div class="hint" style="padding:8px 4px">الصوت كله بيتخلط على جهازك، ومفيش أي حاجة بتترفع لأي سيرفر. المخرج النهائي AAC ستيريو 192 kbps مع ليمتر عند ‎-0.3 dBFS.</div>
+        </div>
+
+        <div class="tab-body hidden" id="tab-overlays">
+          <div class="section-head">
+            <h2>صور وفيديو فوق الفيديو الأصلي</h2>
+            <div class="row-actions">
+              <input type="file" id="overlay-input" accept="image/*,video/*" hidden />
+              <button class="btn btn-ghost btn-sm" id="overlay-btn">إضافة طبقة</button>
+            </div>
+          </div>
+          <div class="clip-list" id="overlay-list"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tab-templates">
+          <div class="section-head"><h2>قوالب جاهزة</h2></div>
+          <div class="hint" style="padding:0 4px 8px">القالب بيظبط مقاس الإطار، منطقة الأمان للكابشن، ستايل الكابشن، والمدة الافتراضية — بضغطة واحدة.</div>
+          <div class="asset-grid" id="template-grid"></div>
+        </div>
+      </section>
+
+      <aside class="panel inspector">
+        <div class="player-wrap">
+          <canvas id="preview-canvas" width="540" height="960"></canvas>
+          <div class="player-empty hidden" id="player-empty">
+            <span>المعاينة هنا</span><small>استورد فيديو ثم اضغط معاينة.</small>
+          </div>
+        </div>
+        <div class="player-bar">
+          <button class="btn btn-ghost btn-sm" id="prev-scene">⏮</button>
+          <button class="btn btn-ghost btn-sm" id="play-pause">▶</button>
+          <button class="btn btn-ghost btn-sm" id="next-scene">⏭</button>
+          <span class="hint mono" id="player-time" dir="ltr">0.00 / 0.00</span>
+        </div>
+        <a class="btn btn-download btn-block dl-main hidden" id="dl-main" download rel="noopener">⤓ تنزيل الفيديو</a>
+        <div class="dl-fallback hidden" id="dl-fallback"><a id="dl-open" target="_blank" rel="noopener">لو مش بيتنزّل، افتحه في تاب جديد</a></div>
+        <div class="scene-strip" id="scene-strip"></div>
+
+        <div class="job-panel">
+          <div class="job-head"><span id="job-title">جاهز</span><span id="job-percent" class="mono">—</span></div>
+          <div class="progress"><div class="progress-bar" id="job-bar"></div></div>
+          <div class="job-msg muted" id="job-msg">لا شيء قيد التنفيذ.</div>
+          <div class="job-msg muted" id="mem-note"></div>
+        </div>
+
+        <div class="inspector-section">
+          <h3>التصدير</h3>
+          <label class="hint" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">جودة الملف
+            <select id="export-quality" class="input input-sm">
+              <option value="full" selected>كاملة 1080×1920 — أفضل جودة</option>
+              <option value="light">خفيفة للمشاركة 720×1280</option>
+            </select>
+          </label>
+          <div class="hint" id="export-quality-note">الحجم المتوقع: —</div>
+          <div id="outputs" class="outputs"><div class="hint">التصدير يحدث داخل المتصفح عبر WebCodecs — ملف MP4 حقيقي على تليفونك.</div></div>
+        </div>
+
+        <div class="inspector-section">
+          <h3>حالة الذكاء الاصطناعي</h3>
+          <div id="ai-status" class="analysis-block"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
